@@ -7,18 +7,18 @@ Read these before writing any code. They are the source of truth for every sessi
 - @docs/standards.md: folder structure, naming, and coding rules
 - @apps/mobile/AGENTS.md: Expo-specific rules (check the SDK version, use `npx expo install`)
 
-## Repo layout (npm workspaces monorepo)
+## Repo layout (one repo, two independent apps)
 
 ```
 job-listings-app/
 ├── CLAUDE.md            ← you are here
 ├── docs/                ← requirements, tech stack, standards, progress log
 ├── apps/
-│   ├── mobile/          ← Expo app (workspace name: "mobile")
-│   └── api/             ← Express + MongoDB backend (workspace name: "api")
+│   ├── mobile/          ← Expo app: own package.json, lock file, node_modules
+│   └── api/             ← Express + MongoDB backend: own package.json, lock file, node_modules
 ```
 
-One GitHub repo for both apps. **No shared package.** Each app keeps its own constants and types (see standards.md §3).
+One GitHub repo for both apps. **No shared package and no npm workspaces.** There is no root `node_modules`. Each app keeps its own constants and types (see standards.md §3).
 
 ## Working rules
 
@@ -26,14 +26,17 @@ One GitHub repo for both apps. **No shared package.** Each app keeps its own con
 2. **Follow the day plan** in `requirements.md`. Do one day/feature at a time and don't jump ahead.
 3. **Ask before adding a dependency** that isn't listed in `tech-stack.md`.
 4. **Track progress** by updating `docs/progress.md` at the end of each task (what was done and what is next).
-5. Before you say a task is done, run typecheck + lint for the workspace you touched.
+5. Before you say a task is done, run typecheck + lint for the app you touched.
 
-## Commands (run from the repo root)
+## Commands
+
+Root `package.json` holds shortcut scripts only, with **no dependencies**. Never run `npm install <pkg>` at the root.
 
 ```bash
 npm run mobile              # start Expo dev server
 npm run api                 # start API in watch mode
-npm run typecheck           # tsc across all workspaces
+npm run install:all         # first setup: installs api + mobile separately
+npm run typecheck           # tsc in api, then mobile
 npx expo install <pkg>      # (inside apps/mobile) add mobile deps — never plain npm install
-npm install <pkg> -w api    # add api deps
+cd apps/api && npm install <pkg>   # add api deps
 ```

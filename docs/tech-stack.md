@@ -5,7 +5,7 @@ Use only what is listed here. To add or swap something, update this file first.
 ## Monorepo
 | Concern | Choice |
 |---|---|
-| Package manager | **npm** workspaces (`apps/*`). One `npm install` at the root |
+| Package manager | **npm**, with **no workspaces**. Each app has its own `node_modules` and `package-lock.json`. Nothing is installed at the root |
 | Language | **TypeScript** everywhere, `strict: true` |
 | Shared code | **None, on purpose.** Each app has its own copies (see standards.md §3) |
 
