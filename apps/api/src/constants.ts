@@ -16,3 +16,24 @@ export const JOB_CATEGORIES = [
 export type JobCategory = (typeof JOB_CATEGORIES)[number];
 
 export const PAGINATION = { defaultLimit: 20, maxLimit: 50 } as const;
+
+export const JOB_TYPE_LABELS: Record<JobType, string> = {
+  'full-time': 'Full-time',
+  'part-time': 'Part-time',
+  contract: 'Contract',
+  internship: 'Internship',
+  remote: 'Remote',
+};
+
+export const JOB_CATEGORY_LABELS: Record<JobCategory, string> = {
+  engineering: 'Engineering',
+  design: 'Design',
+  marketing: 'Marketing',
+  sales: 'Sales',
+  product: 'Product',
+  operations: 'Operations',
+  other: 'Other',
+};
+
+export const CURRENCIES = ['INR', 'USD'] as const;
+export type Currency = (typeof CURRENCIES)[number];

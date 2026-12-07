@@ -9,7 +9,7 @@
 | S4 | Job Detail | Full job info, save to bookmarks, apply button |
 | S5 | Post a Job | Form - title, description, salary, location, type |
 | S6 | Saved Jobs | Bookmarked listings, remove from saved |
-| S7 | Profile | Edit name, avatar upload (Firebase Storage), logout |
+| S7 | Profile | Edit name, avatar upload (Cloudinary; originally Firebase Storage, switched because new Storage buckets need the paid Blaze plan), logout |
 
 ## Day-by-day plan
 - Day 1: Boilerplate, Express setup, MongoDB schema, auth endpoints (register, login, JWT)

@@ -5,3 +5,13 @@ node_modules/
 .DS_Store
 *.log
 dist/
+Archive
+*firebase-adminsdk*.json
+skills
+
+CLAUDE.md
+**/CLAUDE.md
+AGENTS.md
+**/AGENTS.md
+.claude/
+**/.claude/

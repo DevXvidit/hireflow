@@ -1,65 +1,132 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+import type { TextStyle } from 'react-native';
 
-import '@/global.css';
-
-import { Platform } from 'react-native';
+export const Brand = {
+  jade: '#0B6E5F',
+  marigold: '#F4A62A',
+  night: '#0A1310',
+} as const;
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    background: '#F3F6F4',
+    surface: '#FFFFFF',
+    surfaceMuted: '#E8EEEA',
+    border: '#D9E2DC',
+    text: '#0E1F1A',
+    textSecondary: '#55665F',
+    textInverse: '#FFFFFF',
+    primary: Brand.jade,
+    primaryPressed: '#085649',
+    primarySoft: '#DCEFEA',
+    onPrimary: '#FFFFFF',
+    hero: Brand.jade,
+    onHero: '#FFFFFF',
+    onHeroMuted: '#BFE3DA',
+    accent: Brand.marigold,
+    onAccent: '#2A1A00',
+    accentSoft: '#FDF1DC',
+    accentText: '#8A5300',
+    success: '#1F8A4C',
+    successSoft: '#E3F4E9',
+    danger: '#C8322B',
+    dangerSoft: '#FBE9E7',
+    overlay: 'rgba(14, 31, 26, 0.45)',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    background: Brand.night,
+    surface: '#121D19',
+    surfaceMuted: '#1A2823',
+    border: '#24352F',
+    text: '#EAF2EE',
+    textSecondary: '#9AAEA6',
+    textInverse: '#FFFFFF',
+    primary: '#3CC4A8',
+    primaryPressed: '#2FA88F',
+    primarySoft: '#12302A',
+    onPrimary: '#04201A',
+    hero: '#0F3B33',
+    onHero: '#EAF2EE',
+    onHeroMuted: '#9CCFC2',
+    accent: '#F6B54A',
+    onAccent: '#2A1A00',
+    accentSoft: '#33270F',
+    accentText: '#F6C46E',
+    success: '#4CC47E',
+    successSoft: '#123522',
+    danger: '#F06A5F',
+    dangerSoft: '#3A1916',
+    overlay: 'rgba(0, 0, 0, 0.55)',
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColors = { [K in keyof typeof Colors.light]: string };
+export type ThemeColor = keyof ThemeColors;
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+export const CompanyTints = {
+  light: [
+    { bg: '#DCEFEA', fg: '#0B6E5F' },
+    { bg: '#FDF1DC', fg: '#8A5300' },
+    { bg: '#E4E9FB', fg: '#3446A3' },
+    { bg: '#F7E3EC', fg: '#9A2E5B' },
+    { bg: '#E6F1DA', fg: '#4A6B1C' },
+    { bg: '#EDE5F7', fg: '#5B3C92' },
+  ],
+  dark: [
+    { bg: '#12302A', fg: '#7FDCC6' },
+    { bg: '#33270F', fg: '#F6C46E' },
+    { bg: '#1C2444', fg: '#A9B6F5' },
+    { bg: '#3A1B29', fg: '#F2A6C6' },
+    { bg: '#1F2C12', fg: '#B5D88A' },
+    { bg: '#29203B', fg: '#C9B3F0' },
+  ],
+} as const;
 
 export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 18,
+  xl: 24,
+  full: 999,
+} as const;
+
+export const Fonts = {
+  display: 'BricolageGrotesque-ExtraBold',
+  displayBold: 'BricolageGrotesque-Bold',
+  regular: 'Figtree-Regular',
+  medium: 'Figtree-Medium',
+  semibold: 'Figtree-SemiBold',
+  bold: 'Figtree-Bold',
+} as const;
+
+export const FontFiles = {
+  [Fonts.display]: require('../../assets/fonts/BricolageGrotesque-ExtraBold.ttf'),
+  [Fonts.displayBold]: require('../../assets/fonts/BricolageGrotesque-Bold.ttf'),
+  [Fonts.regular]: require('../../assets/fonts/Figtree-Regular.ttf'),
+  [Fonts.medium]: require('../../assets/fonts/Figtree-Medium.ttf'),
+  [Fonts.semibold]: require('../../assets/fonts/Figtree-SemiBold.ttf'),
+  [Fonts.bold]: require('../../assets/fonts/Figtree-Bold.ttf'),
+} as const;
+
+export const Typography = {
+  display: { fontFamily: Fonts.display, fontSize: 34, lineHeight: 38, letterSpacing: -0.6 },
+  title: { fontFamily: Fonts.display, fontSize: 28, lineHeight: 33, letterSpacing: -0.4 },
+  heading: { fontFamily: Fonts.displayBold, fontSize: 20, lineHeight: 26, letterSpacing: -0.2 },
+  body: { fontFamily: Fonts.regular, fontSize: 16, lineHeight: 24 },
+  bodyStrong: { fontFamily: Fonts.semibold, fontSize: 16, lineHeight: 22 },
+  label: { fontFamily: Fonts.semibold, fontSize: 14, lineHeight: 20 },
+  caption: { fontFamily: Fonts.medium, fontSize: 13, lineHeight: 18 },
+  small: { fontFamily: Fonts.semibold, fontSize: 12, lineHeight: 16 },
+} as const satisfies Record<string, TextStyle>;
+
+export type TypographyVariant = keyof typeof Typography;
+
+export const TabBarHeight = 62;

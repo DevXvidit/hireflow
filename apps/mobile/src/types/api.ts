@@ -1,4 +1,3 @@
-/** Standard API envelopes, see docs/standards.md §5. Keep in sync with apps/api/src/types/api.ts */
 export type PaginationMeta = {
   page: number;
   limit: number;
@@ -7,3 +6,4 @@ export type PaginationMeta = {
 };
 export type ApiSuccess<T> = { data: T; meta?: PaginationMeta };
 export type ApiErrorBody = { error: { code: string; message: string; details?: unknown } };
+export type Paginated<T> = { items: T[]; meta: PaginationMeta };

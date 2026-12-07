@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "650393136329",
+    "project_id": "hireflow-80fbe",
+    "storage_bucket": "hireflow-80fbe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:650393136329:android:3cf3fd2ce2b3d1bdc9b118",
+        "android_client_info": {
+          "package_name": "com.devxvidit.hireflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "650393136329-9lgccv64gbg83kambr61nnf4okf21edl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.devxvidit.hireflow",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "650393136329-i8nooq4ntqm85sckf5g8vp5naem77lpa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.devxvidit.hireflow",
+            "certificate_hash": "b61d90c44c9f604e0ec4e359200bf75d9d5645da"
+          }
+        },
+        {
+          "client_id": "650393136329-oriq1qni2g6pp7irc773efsvqeiqm2ju.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlg1ffSxCn7befYTmJBqDZlW4-7EEHyYE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "650393136329-oriq1qni2g6pp7irc773efsvqeiqm2ju.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

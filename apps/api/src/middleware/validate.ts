@@ -4,10 +4,6 @@ import { ApiError } from '../utils/api-error';
 
 type Schemas = { body?: ZodType; query?: ZodType; params?: ZodType };
 
-/**
- * Validates request parts with zod. Parsed values are stored on res.locals
- * (body also replaces req.body) because Express 5 makes req.query read-only.
- */
 export function validate(schemas: Schemas): RequestHandler {
   return (req, res, next) => {
     for (const key of ['body', 'query', 'params'] as const) {
